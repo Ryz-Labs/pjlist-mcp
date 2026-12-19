@@ -17,3 +17,6 @@ jobs:
           node --experimental-strip-types test_clients.mjs
           curl -fsS --retry 2 https://www.pjlist.com/api/mcp/tools.json | jq -S '.tools|sort_by(.name)' > /tmp/live
           jq -S '.tools|sort_by(.name)' tools.json | diff - /tmp/live
+          curl -fsS --retry 2 https://www.pjlist.com/api/v1/openapi.json | jq -S . > /tmp/api
+          jq -S . openapi.json | diff - /tmp/api
+          curl -fsS --retry 2 'https://registry.modelcontextprotocol.io/v0.1/servers?search=pjlist' | jq -e 'any(.servers[]; .server.name=="io.github.Ryz-Labs/pjlist-mcp" and ._meta["io.modelcontextprotocol.registry/official"].status=="active")'
