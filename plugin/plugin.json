@@ -1,0 +1,6 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "pj-list",
+  "version": "1.0.0",
+  "description": "Research private jets, airport services, fuel prices and business aviation markets with PJ List."
+}

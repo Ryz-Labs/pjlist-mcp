@@ -34,3 +34,9 @@ console.log(await get(process.env.PJLIST_API_KEY!, ['airports','KTEB']))
 ## Evaluate routing
 
 [cases.json](cases.json) contains 55 explicit catalog tests and 45 conversational requests. Give the assistant only the prompt. Record its first call in a JSON array of objects with id, tool and arguments. Run python3 evaluate.py answers.json for exact tool and argument matches. Review equivalent arguments manually. These fixtures measure routing, not model rankings or aviation accuracy. Run python3 generate.py to reproduce the docs from the pinned public catalog.
+
+## Discovery and validation
+
+[Official MCP Registry entry](https://registry.modelcontextprotocol.io/v0.1/servers?search=pjlist) · [Interactive tool preview](https://www.pjlist.com/mcp/examples) · [Agent Plugins package](plugin/)
+
+The portable plugin includes a read-only remote server configuration and research skill. Sign in using OAuth in a compatible client. Test client request construction offline with `python3 -B -m unittest test_clients` and `node --experimental-strip-types test_clients.mjs` on Node 22.20+. CI also compares the tool catalog with production daily.

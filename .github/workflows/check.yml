@@ -13,6 +13,7 @@ jobs:
       - run: |
           python3 generate.py
           git diff --exit-code
-          python3 evaluate.py cases.json
+          python3 -B -m unittest test_clients
+          node --experimental-strip-types test_clients.mjs
           curl -fsS --retry 2 https://www.pjlist.com/api/mcp/tools.json | jq -S '.tools|sort_by(.name)' > /tmp/live
           jq -S '.tools|sort_by(.name)' tools.json | diff - /tmp/live
