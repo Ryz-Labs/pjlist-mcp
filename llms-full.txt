@@ -1,0 +1,1372 @@
+# PJ List MCP tool reference
+
+https://www.pjlist.com/api/mcp
+
+Authenticate with PJ List through OAuth. All tools are read-only. Respect plan limits and check source dates.
+
+## search
+
+Search PJ List
+
+Start here. One query across business-jet models (e.g. "G700", "Challenger 350"), airports (ICAO/IATA/FAA code, name or city), US tail numbers (N-numbers), aircraft owners and private-aviation companies (operators, brokers, FBO chains, manufacturers) and events (trade shows, plus big events like the Super Bowl, F1 or Davos that pull private-jet traffic). Each hit has its type, id, pjlist.com url and the tool to call next for details. Use short entity names, not whole questions.
+
+Plan requirement: free
+
+- q (string, required) Name, code or N-number, e.g. "G700", "KTEB", "Teterboro", "N1KE", "NetJets", "Super Bowl".
+
+- types (string, optional) Comma-separated subset of: jet, airport, tail, owner, company, event (default all).
+
+- limit (integer, optional) How many hits, 1-50 (default 10).
+
+Example arguments
+
+```json
+{
+  "q": "gulfstream g700"
+}
+```
+
+[Connection guide](https://www.pjlist.com/mcp)
+
+## list_models
+
+List business-jet models
+
+Catalog of business-jet models with sourced specifications and the number currently on the US registry.
+
+Plan requirement: free
+
+- manufacturer (string, optional) Manufacturer id, e.g. gulfstream, bombardier, dassault.
+
+- category (string, optional) Size category.
+
+- in_production (string, optional) true or false.
+
+- limit (integer, optional) Page size, 1-500 (default 50).
+
+- cursor (string, optional) Opaque cursor from the previous page's next_cursor.
+
+Example arguments
+
+```json
+{
+  "manufacturer": "gulfstream",
+  "limit": "5"
+}
+```
+
+[Connection guide](https://www.pjlist.com/mcp)
+
+## get_model
+
+Get one model
+
+One business-jet model with its specifications, per-field sources and US registry count.
+
+Plan requirement: free
+
+- id (string, required) Model id, e.g. gulfstream-g700.
+
+Example arguments
+
+```json
+{
+  "id": "gulfstream-g700"
+}
+```
+
+[Connection guide](https://www.pjlist.com/mcp)
+
+## compare_jets
+
+Compare jets side by side
+
+Side-by-side specifications of 2-4 business-jet models (range and planning range, cruise speed, cabin size, passengers, takeoff distance, new list price, US fleet size), as on the site's /compare pages. Use for "compare the G650 and Global 7500" or "Phenom 300E vs CJ4". Accepts model ids or common names.
+
+Plan requirement: free
+
+- models (string, required) Comma-separated model ids or names, 2-4 (e.g. "G650, Global 7500").
+
+Example arguments
+
+```json
+{
+  "models": "G650, Global 7500"
+}
+```
+
+[Connection guide](https://www.pjlist.com/mcp)
+
+## find_jets_for_mission
+
+Mission Finder: which jets fly this trip
+
+Jets that fly every leg nonstop with the passengers aboard, using the site's Mission Finder rule (planning range with a 15% margin, seat count, runway and high-field screening flags). Give a home airport and up to 4 destinations, or just a distance. Optional mode (charter, preowned, new), max new list price and size class. Use for "what jet can fly Teterboro to London with 8 people" or "cheapest new jet that does 3,000 nm".
+
+Plan requirement: free
+
+- from (string, optional) Home airport ICAO/IATA code (e.g. KTEB).
+
+- to (string, optional) Destination codes, comma-separated, up to 4 (e.g. EGLF,KASE).
+
+- distance_nm (integer, optional) Instead of airports: the longest nonstop leg in nautical miles.
+
+- pax (integer, optional) Passengers, 1-19 (default 4).
+
+- mode (string, optional) charter (default: on the US registry or in production), preowned (on the US registry) or new (in production).
+
+- max_price_usd (integer, optional) Only jets whose published new list price is at most this (mode=new).
+
+- category (string, optional) Size class.
+
+- limit (integer, optional) How many rows, 1-100 (default 25).
+
+Example arguments
+
+```json
+{
+  "from": "KTEB",
+  "to": "EGLF",
+  "pax": 8
+}
+```
+
+[Connection guide](https://www.pjlist.com/mcp)
+
+## get_model_fleet_stats
+
+US fleet of one jet model
+
+How many of one model are on the US FAA registry and their ages (oldest/newest/median year, fractional count), the largest registered owners, worldwide deliveries per year and its pre-owned headline (changed hands in 12 months, median ownership before resale, market heat). Use for "how many Citation XLS are there" or "who owns the most G650s".
+
+Plan requirement: free
+
+- model (string, required) Model id or name, e.g. cessna-citation-xls or "Citation XLS".
+
+Example arguments
+
+```json
+{
+  "model": "Citation XLS"
+}
+```
+
+[Connection guide](https://www.pjlist.com/mcp)
+
+## get_model_safety
+
+Safety record of a jet model
+
+NTSB accidents and incidents for one model (counts, accident rate per 1,000 US-registered aircraft over 10 years, latest events with probable cause), FAA airworthiness directives and the most-reported Service Difficulty Report systems (ATA chapters). Use for "is the Citation X safe", "Learjet 35 accidents" or "ADs on the Challenger 350".
+
+Plan requirement: free
+
+- model (string, required) Model id or name.
+
+- limit (integer, optional) Latest events and ADs to list, 1-50 (default 10).
+
+Example arguments
+
+```json
+{
+  "model": "Learjet 35"
+}
+```
+
+[Connection guide](https://www.pjlist.com/mcp)
+
+## get_fleet
+
+US fleet of one manufacturer
+
+Business jets of one manufacturer on the US FAA registry: totals by model, year of manufacture and state. Aggregate counts only; no registrants or tail numbers.
+
+Plan requirement: free
+
+- make (string, required) Manufacturer id, e.g. gulfstream, bombardier, cessna, embraer.
+
+Example arguments
+
+```json
+{
+  "make": "gulfstream"
+}
+```
+
+[Connection guide](https://www.pjlist.com/mcp)
+
+## get_tail
+
+Tail number lookup
+
+Who owns a business jet and its registration record, by tail number: US N-numbers (N604WB) from the FAA registry, and Canadian (C-GXYZ), Brazilian (PR-ABC) and Australian (VH-ABC) marks. US results carry model, year, serial, status, registered owner (companies named, private individuals not), registration and expiry dates, ownership history, recorded sale/lien documents, Part 135 charter certificates the tail is on, and deregistration/export records.
+
+Plan requirement: free
+
+- tail (string, required) Registration mark, e.g. N604WB, 604WB, C-GXYZ, VH-ABC.
+
+Example arguments
+
+```json
+{
+  "tail": "N604WB"
+}
+```
+
+[Connection guide](https://www.pjlist.com/mcp)
+
+## search_tails
+
+Search the US business jet registry
+
+Find US-registered business jets by model, owner (company) name, owner state, year built or fractional status, with a total count. Use for "list the G650s registered in Texas", "which jets does a company own", "how many 2024 Challenger 3500s are registered". Each row links to its tail page.
+
+Plan requirement: free
+
+- model (string, optional) Jet model: catalog id (gulfstream-g650) or name (G650, Challenger 350, Citation CJ3).
+
+- q (string, optional) Tail or serial prefix, or part of a company owner name.
+
+- state (string, optional) Owner state, two letters (TX).
+
+- year_min (integer, optional) Built in or after this year.
+
+- year_max (integer, optional) Built in or before this year.
+
+- owner_type (string, optional) FAA registrant type.
+
+- fractional (string, optional) true: fractional-program aircraft only.
+
+- sort (string, optional) Order (default year-desc).
+
+- limit (integer, optional) How many rows, 1-100 (default 25).
+
+Example arguments
+
+```json
+{
+  "model": "G650",
+  "state": "TX",
+  "limit": 5
+}
+```
+
+[Connection guide](https://www.pjlist.com/mcp)
+
+## list_owners
+
+Largest business jet owners
+
+US business jet owners (companies, fractional and charter operators, owner trusts, lessors, government) ranked by jets registered today, with 12-month adds and removals. Filter by name, kind or state, or by a model to rank owners of that model. Individuals are never listed.
+
+Plan requirement: free
+
+- q (string, optional) Part of the owner name (NetJets, Wheels Up, Wells Fargo).
+
+- kind (string, optional) Owner kind.
+
+- state (string, optional) Owner state, two letters.
+
+- model (string, optional) Jet model: catalog id (gulfstream-g650) or name (G650, Challenger 350, Citation CJ3). Ranks owners by how many of that model they hold.
+
+- limit (integer, optional) How many rows, 1-100 (default 25).
+
+Example arguments
+
+```json
+{
+  "kind": "operator",
+  "limit": 5
+}
+```
+
+[Connection guide](https://www.pjlist.com/mcp)
+
+## get_owner
+
+Owner fleet profile
+
+One owner's US business jet fleet: jets registered today grouped by model (with tail numbers), 12-month adds/removals and recent purchases, sales, deliveries and exports. Use for "how many G650s does Wheels Up have" or "what has Flexjet bought this year". Accepts the owner's name or profile slug; companies, operators and trusts only.
+
+Plan requirement: free
+
+- owner (string, required) Owner name or slug (wheels-up, Flexjet, "Wells Fargo Trust").
+
+- model (string, optional) Jet model: catalog id (gulfstream-g650) or name (G650, Challenger 350, Citation CJ3). Optional: only that model in the fleet list.
+
+- limit (integer, optional) Recent transactions to list, 1-100 (default 15).
+
+Example arguments
+
+```json
+{
+  "owner": "Wheels Up",
+  "model": "Challenger 350"
+}
+```
+
+[Connection guide](https://www.pjlist.com/mcp)
+
+## list_fleet_movers
+
+Fleet growth leaders
+
+Which owners grew or shrank their US business jet fleets most over the last N months (net registrations added minus removed, new deliveries vs pre-owned). Filter by size category or model; sort=shed for the biggest sellers.
+
+Plan requirement: free
+
+- months (integer, optional) Window in months, 1-120 (default 12).
+
+- category (string, optional) Size category.
+
+- model (string, optional) Jet model: catalog id (gulfstream-g650) or name (G650, Challenger 350, Citation CJ3).
+
+- who (string, optional) Owner group (default: operators & companies).
+
+- sort (string, optional) net (growers, default), shed (shrinkers), adds, removals.
+
+- limit (integer, optional) How many rows, 1-100 (default 25).
+
+Example arguments
+
+```json
+{
+  "months": 12,
+  "limit": 5
+}
+```
+
+[Connection guide](https://www.pjlist.com/mcp)
+
+## list_new_registrations
+
+New US registrations
+
+Business jets newly registered in the US over the last N days: kind=new_delivery for factory-new jets (who is taking delivery of what), kind=recertified for pre-owned jets issued a new registration (usually a sale). Company buyers named; private individuals not.
+
+Plan requirement: free
+
+- kind (string, optional) new_delivery (default) or recertified.
+
+- days (integer, optional) Look-back in days, 1-365 (default 30).
+
+- model (string, optional) Jet model: catalog id (gulfstream-g650) or name (G650, Challenger 350, Citation CJ3).
+
+- limit (integer, optional) How many rows, 1-100 (default 25).
+
+Example arguments
+
+```json
+{
+  "kind": "new_delivery",
+  "days": 30,
+  "limit": 5
+}
+```
+
+[Connection guide](https://www.pjlist.com/mcp)
+
+## list_deregistrations
+
+Exports and deregistrations
+
+US business jets leaving the FAA registry over the last N months: totals, exports by destination country and by model, monthly trend, and the latest cancellations (exported, expired, sold and not re-registered, …). Use for "how many jets were exported to Mexico this year" or "which models are leaving the US".
+
+Plan requirement: free
+
+- months (integer, optional) Look-back in months, 1-60 (default 12).
+
+- country (string, optional) Export destination country name as the FAA records it (MEXICO, BRAZIL, SAN MARINO); lists exports to it only.
+
+- exports_only (string, optional) true: list exports only.
+
+- limit (integer, optional) How many rows, 1-100 (default 25).
+
+Example arguments
+
+```json
+{
+  "months": 12,
+  "limit": 5
+}
+```
+
+[Connection guide](https://www.pjlist.com/mcp)
+
+## list_intl_tails
+
+Non-US business jet registers
+
+Business jets on the Canadian, Brazilian and Australian civil registers: filter by country, model or company owner. Owners are companies only (private individuals are removed). For a single mark use get_tail.
+
+Plan requirement: free
+
+- country (string, optional) Register.
+
+- model (string, optional) Jet model: catalog id (gulfstream-g650) or name (G650, Challenger 350, Citation CJ3).
+
+- owner (string, optional) Part of a company owner name.
+
+- limit (integer, optional) How many rows, 1-100 (default 25).
+
+Example arguments
+
+```json
+{
+  "country": "CA",
+  "model": "Challenger 350",
+  "limit": 5
+}
+```
+
+[Connection guide](https://www.pjlist.com/mcp)
+
+## get_airport
+
+Get an airport with FBOs and landing fees
+
+Airport reference data, the FBOs on the field, business-jet FBO market figures (US) and the landing fees and related charges from the operator's own published schedule, where we have it.
+
+Plan requirement: free
+
+- icao (string, required) ICAO code, e.g. KTEB.
+
+Example arguments
+
+```json
+{
+  "icao": "KTEB"
+}
+```
+
+[Connection guide](https://www.pjlist.com/mcp)
+
+## list_fbos
+
+List FBOs
+
+FBO directory: name, chain, contact, fuel brand and services, each with the page it was read from.
+
+Plan requirement: free
+
+- airport (string, optional) ICAO code to filter by.
+
+- chain (string, optional) Chain name, e.g. Signature, Atlantic, Jet Aviation.
+
+- q (string, optional) Search FBO name.
+
+- limit (integer, optional) Page size, 1-500 (default 50).
+
+- cursor (string, optional) Opaque cursor from the previous page's next_cursor.
+
+Example arguments
+
+```json
+{
+  "airport": "KVNY"
+}
+```
+
+[Connection guide](https://www.pjlist.com/mcp)
+
+## search_airports
+
+Search airports
+
+Find airports worldwide by code (ICAO, IATA or FAA, e.g. KTEB, TEB, NCE), name or city ("Teterboro", "Van Nuys", "Aspen", "Nice"), optionally within a country or US state. Use it to get the ICAO code the other airport tools take.
+
+Plan requirement: free
+
+- q (string, required) Code, name or city.
+
+- country (string, optional) ISO 3166-1 alpha-2 country, e.g. US, FR.
+
+- state (string, optional) US state code, e.g. CO.
+
+- limit (integer, optional) How many rows, 1-50 (default 10).
+
+Example arguments
+
+```json
+{
+  "q": "van nuys"
+}
+```
+
+[Connection guide](https://www.pjlist.com/mcp)
+
+## get_airport_activity
+
+Business-jet activity at an airport
+
+How busy an airport is with business jets: daily departures and arrivals over the last N days, this week vs last, the most-flown jet models, the top connected airports (outbound and inbound flights; pairs with 3+ flights) and the busiest weekday (ADS-B), plus FAA trailing-12-month business-aviation operations and national rank for US towered airports. Use for "how busy is Aspen with private jets", "which jets fly into KTEB most", "where do private jets from Teterboro go".
+
+Plan requirement: free
+
+- icao (string, required) Airport code, e.g. KTEB.
+
+- days (integer, optional) Window in days, 7-90 (default 30).
+
+Example arguments
+
+```json
+{
+  "icao": "KTEB",
+  "days": 30
+}
+```
+
+[Connection guide](https://www.pjlist.com/mcp)
+
+## busiest_airports
+
+Busiest business-jet airports
+
+Ranking of the busiest private/business-jet airports. period=now: departures + arrivals over the last few hours (live). period=week: an ADS-B week worldwide, US or Europe. period=month|quarter|year: FAA ATADS business-aviation operations at US towered airports. Use for "busiest private jet airports this week" or "right now".
+
+Plan requirement: free
+
+- period (string, optional) Which ranking (default week).
+
+- date (string, optional) week/month/quarter/year: any day inside the period (YYYY-MM-DD); default the latest complete one.
+
+- scope (string, optional) period=week: region.
+
+- state (string, optional) US state code (week/month/quarter/year).
+
+- hours (integer, optional) period=now: look-back hours, 1-24 (default 3).
+
+- limit (integer, optional) How many rows, 1-100 (default 25).
+
+Example arguments
+
+```json
+{
+  "period": "week",
+  "limit": 10
+}
+```
+
+[Connection guide](https://www.pjlist.com/mcp)
+
+## estimate_landing_fees
+
+Landing fee estimate for a jet
+
+Estimated landing and related per-arrival charges for a business-jet model, priced on its MTOW from the airport operator's own published fee schedule. With airport: the line-by-line estimate there. Without airport: airports ranked by estimated cost for that jet (sort=priciest or cheapest). Use for "what does a G650 pay to land at Nice".
+
+Plan requirement: free
+
+- model (string, required) Catalog model id or name, e.g. bombardier-challenger-350, "G650".
+
+- airport (string, optional) Airport code, e.g. KTEB. Leave out to rank airports.
+
+- sort (string, optional) Without airport: order of the ranking (default priciest).
+
+- limit (integer, optional) How many rows, 1-100 (default 25).
+
+Example arguments
+
+```json
+{
+  "model": "bombardier-challenger-350",
+  "airport": "KTEB"
+}
+```
+
+[Connection guide](https://www.pjlist.com/mcp)
+
+## get_airport_customs
+
+Customs at an airport
+
+Whether a US airport can clear customs for private aircraft arriving from abroad: CBP general-aviation list, user-fee airport (19 CFR 122.15), airport of entry / landing rights (FAA NASR), USDA pre-clearance and designated southern-border airport, each with its source. Use for "can I clear customs at Naples (KAPF)".
+
+Plan requirement: free
+
+- icao (string, required) US airport code, e.g. KAPF.
+
+Example arguments
+
+```json
+{
+  "icao": "KAPF"
+}
+```
+
+[Connection guide](https://www.pjlist.com/mcp)
+
+## get_airport_facilities
+
+Airport facilities and based aircraft
+
+FAA facility details for a US airport (tower and hours, runways with length/width/surface, fuel types, repair, hangars, oxygen, whether it charges a landing fee), the aircraft based there by type, annual operations, and how many business jets are registered within 25 nm by size class. Use for "how long is the runway at KASE", "how many jets are based at Teterboro".
+
+Plan requirement: free
+
+- icao (string, required) US airport code, e.g. KTEB.
+
+Example arguments
+
+```json
+{
+  "icao": "KTEB"
+}
+```
+
+[Connection guide](https://www.pjlist.com/mcp)
+
+## get_airport_conditions
+
+Weather, delays and TFRs at an airport
+
+Current conditions at an airport: latest METAR and TAF with flight category (VFR/MVFR/IFR/LIFR), and for the business-jet airports PJ List tracks, live FAA ground stops, ground delay programs, departure/arrival delays, closures and VIP/event TFRs nearby. Use for "any delays at Teterboro right now", "weather at KASE". Informational only, not for flight planning.
+
+Plan requirement: free
+
+- icao (string, required) Airport ICAO code, e.g. KTEB.
+
+Example arguments
+
+```json
+{
+  "icao": "KTEB"
+}
+```
+
+[Connection guide](https://www.pjlist.com/mcp)
+
+## list_fuel_prices
+
+Jet fuel prices
+
+Public jet fuel price signals. kind=series (default): latest value of every public price series (EIA spot, official government prices), as published plus a USD/gal conversion. kind=airport: retail prices publicly owned airports post on their own websites. kind=eia: EIA spot history. Licensed benchmarks (Platts, Argus, OPIS, IATA) are not included.
+
+Plan requirement: free
+
+- kind (string, optional) Which dataset.
+
+- airport (string, optional) kind=airport: ICAO code.
+
+- country (string, optional) kind=series: ISO 3166-1 alpha-2 country.
+
+- since (string, optional) kind=airport|eia: earliest date (YYYY-MM-DD).
+
+- limit (integer, optional) Page size, 1-500 (default 50).
+
+- cursor (string, optional) Opaque cursor from the previous page's next_cursor.
+
+Example arguments
+
+```json
+{
+  "kind": "series"
+}
+```
+
+[Connection guide](https://www.pjlist.com/mcp)
+
+## get_airport_fuel
+
+Jet fuel price at an airport
+
+Fuel prices posted by the airport itself (Jet A, Jet A with additive, SAF, 100LL; full/self service; USD per US gallon plus the posted local price) with the seller and source page, and the nearest public jet-fuel benchmark (EIA spot or an official government price) for context. Pair with get_airport for the FBOs on the field. Use for "what's Jet A at Teterboro".
+
+Plan requirement: free
+
+- icao (string, required) Airport code, e.g. KTEB.
+
+Example arguments
+
+```json
+{
+  "icao": "KMVY"
+}
+```
+
+[Connection guide](https://www.pjlist.com/mcp)
+
+## find_cheapest_fuel
+
+Cheapest posted jet fuel
+
+Airports with publicly posted fuel prices, cheapest first: in a US state, or within a radius of an airport. Only airports that publish prices on their own website are covered (a few dozen in the US, some in Canada), so this is a lead, not the whole market. Use for "cheapest Jet A near Teterboro" or "in Texas".
+
+Plan requirement: free
+
+- state (string, optional) US state code, e.g. TX.
+
+- near (string, optional) Airport code to search around, e.g. KTEB.
+
+- radius_nm (integer, optional) With near: radius in nm, 10-1000 (default 250).
+
+- fuel (string, optional) Fuel (default jet_a).
+
+- country (string, optional) ISO country, e.g. US, CA.
+
+- limit (integer, optional) How many rows, 1-100 (default 25).
+
+Example arguments
+
+```json
+{
+  "state": "CA",
+  "limit": 10
+}
+```
+
+[Connection guide](https://www.pjlist.com/mcp)
+
+## get_airport_fuel_history
+
+Posted fuel price history
+
+Every posted fuel price an airport has published over time (or all airports when icao is left out), newest first, for trend questions like "has Jet A gone up at KMVY this year". Premium on the website.
+
+Plan requirement: pro
+
+- icao (string, optional) Airport code; leave out for all airports.
+
+- days (integer, optional) Look-back days, 7-730 (default 365).
+
+- fuel (string, optional) Only this fuel.
+
+- limit (integer, optional) How many rows, 1-100 (default 25).
+
+Example arguments
+
+```json
+{
+  "icao": "KMVY",
+  "days": 365
+}
+```
+
+[Connection guide](https://www.pjlist.com/mcp)
+
+## get_live_airborne
+
+Business jets airborne now
+
+Aggregate count of business jets airborne worldwide (refreshed every minute): total, by ICAO type designator, by region and on a 2° grid (cells under 3 aircraft dropped). No individual aircraft. Privacy-listed (LADD/PIA, opt-outs) and military aircraft are not counted.
+
+Plan requirement: free
+
+Example arguments
+
+```json
+{}
+```
+
+[Connection guide](https://www.pjlist.com/mcp)
+
+## get_airport_board
+
+Live departures and arrivals board
+
+Business-jet departures and arrivals, newest first, with jet model, time and the other airport: for one airport (or nationwide / one US state / one model without icao). Updates every minute. Free plans see the latest 10 departures and 10 arrivals of the last 24 h; Premium sees every movement and, with days_back, any of the last 30 days. Use for "what's departing KVNY right now".
+
+Plan requirement: free
+
+- icao (string, optional) Airport code, e.g. KVNY. Leave out for the live board across all airports.
+
+- state (string, optional) Without icao: US state code.
+
+- model (string, optional) Without icao: catalog model id, e.g. gulfstream-g700.
+
+- kind (string, optional) Only departures or arrivals.
+
+- days_back (integer, optional) With icao: a past local day, 1-30 days ago (Premium).
+
+- limit (integer, optional) How many rows, 1-100 (default 25).
+
+Example arguments
+
+```json
+{
+  "icao": "KVNY"
+}
+```
+
+[Connection guide](https://www.pjlist.com/mcp)
+
+## get_airborne_history
+
+Airborne history for a jet model or maker
+
+How many jets of a model (its ICAO type family), a maker, or given ICAO type codes were airborne over the last 24 hours, 7 days or 30 days, with the peak. Premium on the website. For the count airborne right now use get_live_airborne.
+
+Plan requirement: pro
+
+- model (string, optional) Catalog model id, e.g. gulfstream-g700.
+
+- maker (string, optional) Manufacturer id, e.g. gulfstream (all its type families).
+
+- type_codes (string, optional) Comma-separated ICAO type designators, e.g. GLF6,GA7C.
+
+- range (string, optional) Window (default 24h).
+
+Example arguments
+
+```json
+{
+  "model": "gulfstream-g700",
+  "range": "7d"
+}
+```
+
+[Connection guide](https://www.pjlist.com/mcp)
+
+## list_indices
+
+List PJ List market indices
+
+PJ List market indices (definition and latest value). 404 not_available until the indices dataset is published.
+
+Plan requirement: free
+
+- limit (integer, optional) Page size, 1-500 (default 50).
+
+- cursor (string, optional) Opaque cursor from the previous page's next_cursor.
+
+Example arguments
+
+```json
+{}
+```
+
+[Connection guide](https://www.pjlist.com/mcp)
+
+## get_index
+
+Get one index with its history
+
+One PJ List market index with its value history (most recent first). 404 not_available until the indices dataset is published.
+
+Plan requirement: free
+
+- slug (string, required) Index slug.
+
+- since (string, optional) Earliest value date (YYYY-MM-DD).
+
+- limit (integer, optional) Page size, 1-500 (default 50).
+
+- cursor (string, optional) Opaque cursor from the previous page's next_cursor.
+
+Example arguments
+
+```json
+{
+  "slug": "bizav-activity"
+}
+```
+
+[Connection guide](https://www.pjlist.com/mcp)
+
+## get_preowned_market
+
+Pre-owned jet market
+
+Business jets changing hands on the US registry. Without a model: the market-wide count for 12 months, the last 12 months by month and the most-traded models. With a model: its turnover, ownership length, buyer types and monthly transfers. Use for "pre-owned trends", "how is the Phenom 300 market" or "most traded jets this year". Counts, not prices.
+
+Plan requirement: free
+
+- model (string, optional) Model id or name; omit for the whole market.
+
+- category (string, optional) Size class for the most-traded list.
+
+- limit (integer, optional) How many rows, 1-100 (default 25).
+
+Example arguments
+
+```json
+{
+  "category": "Light"
+}
+```
+
+[Connection guide](https://www.pjlist.com/mcp)
+
+## get_preowned_heatmap
+
+Pre-owned market heat map
+
+Month-by-month pre-owned transfers for the most-traded jet models, with a 0-100 heat score per model (how active its resale market is versus all models). Free: 10 models x 12 months; Pro: up to 80 models x 60 months. Use for "which jets are selling the most" or "hottest pre-owned models".
+
+Plan requirement: free
+
+- months (integer, optional) Months to show, 3-60 (free max 12, default 12).
+
+- category (string, optional) Size class.
+
+- limit (integer, optional) How many rows, 1-100 (default 25).
+
+Example arguments
+
+```json
+{
+  "months": 12
+}
+```
+
+[Connection guide](https://www.pjlist.com/mcp)
+
+## get_market_report
+
+Pro market report for a model
+
+The Pro market report for one jet model: US fleet trend and pre-owned sales, new deliveries and exports by month, fleet age spread and vintages, owner mix (LLC, trust, corporation, fractional), the largest company owners and export destinations. Use for a deep dive on one model's market, e.g. "G550 market report".
+
+Plan requirement: pro
+
+- model (string, required) Model id or name.
+
+Example arguments
+
+```json
+{
+  "model": "G550"
+}
+```
+
+[Connection guide](https://www.pjlist.com/mcp)
+
+## compare_market
+
+Pro market comparison of models
+
+Pro comp set: up to 6 jet models side by side over time, monthly US fleet, pre-owned sales, new deliveries and exports, plus a current snapshot for each. Use for "compare the pre-owned markets of the Challenger 350, Praetor 600 and G280".
+
+Plan requirement: pro
+
+- models (string, required) Comma-separated model ids or names, 2-6.
+
+- months (integer, optional) History, 6-120 months (default 36).
+
+Example arguments
+
+```json
+{
+  "models": "Challenger 350, Praetor 600, G280"
+}
+```
+
+[Connection guide](https://www.pjlist.com/mcp)
+
+## list_oem_deliveries
+
+New jet deliveries by maker and model
+
+Business-jet deliveries per year from GAMA shipment reports and the makers' own filings: totals by manufacturer (with billings) or the model lines of one maker or one model. Free covers the current year and the two before; Pro every year since 2015. Use for "how many G700s were delivered", "Bombardier deliveries 2025" or "which OEM delivered the most jets".
+
+Plan requirement: free
+
+- oem (string, optional) Maker id: gulfstream, bombardier, textron-aviation, embraer, dassault, honda, pilatus, cirrus, eclipse, airbus, boeing.
+
+- model (string, optional) Model id or name: delivery lines that include it.
+
+- year (integer, optional) Calendar year (default: every year you can see).
+
+- limit (integer, optional) How many rows, 1-100 (default 25).
+
+Example arguments
+
+```json
+{
+  "oem": "gulfstream"
+}
+```
+
+[Connection guide](https://www.pjlist.com/mcp)
+
+## list_empty_legs
+
+Open empty legs
+
+Empty-leg (one-way repositioning) flights open now, from operators' own sites: route, departure window, jet, seats and price where published. Filter by origin and destination (ICAO/IATA codes or a city like "Miami"), dates, model, size class or maximum price; sort by price or date. Use for "cheapest empty legs from Miami this week" or "empty legs to Aspen".
+
+Plan requirement: free
+
+- from (string, optional) Origin: codes (comma-separated) or a city name.
+
+- to (string, optional) Destination: codes (comma-separated) or a city name.
+
+- date_from (string, optional) Departing on/after (YYYY-MM-DD, default today).
+
+- date_to (string, optional) Departing on/before (YYYY-MM-DD).
+
+- model (string, optional) Jet model id or name.
+
+- category (string, optional) Size class.
+
+- max_price_usd (integer, optional) Only priced legs at or under this (USD).
+
+- sort (string, optional) date (default) or price (cheapest first; unpriced legs dropped).
+
+- limit (integer, optional) How many rows, 1-100 (default 25).
+
+Example arguments
+
+```json
+{
+  "from": "Miami",
+  "sort": "price"
+}
+```
+
+[Connection guide](https://www.pjlist.com/mcp)
+
+## get_empty_leg_route_stats
+
+Empty-leg history for a route or city
+
+What empty legs out of an airport or city (optionally to a destination) looked like over the last 7-90 days: how many were posted, price spread (min, quartiles, median, max), the jets used, top destinations and busiest weekdays. Use for "how often are there empty legs from Teterboro to Palm Beach and what do they cost".
+
+Plan requirement: free
+
+- from (string, required) Origin codes or city name.
+
+- to (string, optional) Destination codes or city name.
+
+- days (integer, optional) Look-back window, 7-90 days (default 30).
+
+Example arguments
+
+```json
+{
+  "from": "KOPF,KFLL,KMIA",
+  "days": 90
+}
+```
+
+[Connection guide](https://www.pjlist.com/mcp)
+
+## list_jet_cards
+
+Jet card and membership programs
+
+Jet card, membership and fractional programs with their published hourly rates, minimum purchase, fees, guaranteed-availability terms and peak days, by provider (NetJets, Flexjet, Wheels Up, XO, VistaJet, Sentient …). Filter by provider, product type, size class or a jet model the provider flies. Use for "how much is a NetJets card", "cheapest super-midsize jet card" or "who offers Challenger 350 cards".
+
+Plan requirement: free
+
+- provider (string, optional) Provider slug or name, e.g. netjets, flexjet, wheels-up.
+
+- product_type (string, optional) Program kind.
+
+- category (string, optional) Size class of the jets the card buys.
+
+- model (string, optional) Only providers whose fleet includes this jet model (id or name).
+
+- sort (string, optional) rate (cheapest published hourly rate first) or provider (default).
+
+- limit (integer, optional) How many rows, 1-100 (default 25).
+
+Example arguments
+
+```json
+{
+  "category": "Super-Midsize",
+  "sort": "rate"
+}
+```
+
+[Connection guide](https://www.pjlist.com/mcp)
+
+## list_research_reports
+
+PJ List research reports
+
+Published PJ List research reports (the PJ Index weekly and monthly market reports on business-jet activity, busiest airports, fuel, pre-owned sales and fleet moves), newest first, with each report's headline stats. Use get_research_report for one report.
+
+Plan requirement: free
+
+- type (string, optional) Report period.
+
+- limit (integer, optional) How many reports, 1-50 (default 10).
+
+Example arguments
+
+```json
+{
+  "limit": 3
+}
+```
+
+[Connection guide](https://www.pjlist.com/mcp)
+
+## get_research_report
+
+One research report
+
+One PJ List research report by slug (pj-index-weekly-YYYY-MM-DD or pj-index-monthly-YYYY-MM), or "latest": title, summary, headline stats with sources and the section outline. Premium members also get the written sections, tables and the fact sheet.
+
+Plan requirement: free
+
+- slug (string, required) Report slug from list_research_reports, or "latest".
+
+- type (string, optional) With slug=latest: weekly or monthly (default either).
+
+Example arguments
+
+```json
+{
+  "slug": "latest"
+}
+```
+
+[Connection guide](https://www.pjlist.com/mcp)
+
+## get_weekly_rankings
+
+This week in private jets
+
+"This week in private jets": the weekly business-jet boards from ADS-B, Monday to Sunday: busiest airports, biggest movers vs last week, most-flown jet models, busiest airport pairs (routes), the biggest fly-in and the longest flight, with week totals. Free shows the top 10 of each board; Premium up to 50.
+
+Plan requirement: free
+
+- week (string, optional) Any date in the week (YYYY-MM-DD); default the latest finished week.
+
+- board (string, optional) Only one board (default all).
+
+Example arguments
+
+```json
+{
+  "board": "airports"
+}
+```
+
+[Connection guide](https://www.pjlist.com/mcp)
+
+## get_year_in_review
+
+Private jets: year in review
+
+The year in private jets from ADS-B: business-jet movements worldwide, busiest airports, most-flown models, busiest routes, busiest days and the market share of each manufacturer. Pass an airport ICAO for one airport's year (movements, busiest day, top models and routes, rank in its country and the world). 2026 covers data since 29 Nov 2026.
+
+Plan requirement: free
+
+- year (integer, optional) Year (default 2026).
+
+- airport (string, optional) ICAO code for one airport's year, e.g. KTEB.
+
+Example arguments
+
+```json
+{
+  "year": 2026
+}
+```
+
+[Connection guide](https://www.pjlist.com/mcp)
+
+## get_sec_financials
+
+Public business-aviation company financials
+
+Quarterly financials from SEC filings (10-Q/10-K) of public business-aviation companies: General Dynamics (Gulfstream: Aerospace segment), Textron (Textron Aviation segment), Embraer, Wheels Up and flyExclusive. Revenue, operating income, net income and backlog, by quarter, with the filing linked. Without `company`, the latest quarter for each.
+
+Plan requirement: free
+
+- company (string, optional) Ticker (GD, TXT, EMBJ, UP, FLYX), manufacturer (gulfstream, textron-aviation, embraer) or name.
+
+- quarters (integer, optional) With company: how many recent quarters, 1-40 (default 8).
+
+Example arguments
+
+```json
+{
+  "company": "GD",
+  "quarters": 4
+}
+```
+
+[Connection guide](https://www.pjlist.com/mcp)
+
+## get_fbo_market
+
+US FBO market: chains, ownership and deals
+
+The US FBO (fixed-base operator) market: chains ranked by locations and share (Signature, Atlantic, Million Air …) with their owners (private-equity and infrastructure funds), and FBO acquisitions and deals with sources. Pass chain for one chain's locations and deals, or airport for who runs the FBOs there, the airport's competition figures and deals touching it.
+
+Plan requirement: free
+
+- chain (string, optional) Chain slug, e.g. signature, atlantic, million-air, sheltair.
+
+- airport (string, optional) ICAO code, e.g. KTEB.
+
+- limit (integer, optional) How many chains/deals/locations, 1-100 (default 15).
+
+Example arguments
+
+```json
+{
+  "limit": 5
+}
+```
+
+[Connection guide](https://www.pjlist.com/mcp)
+
+## get_data_freshness
+
+Data freshness
+
+What PJ List data is updated when: every dataset (FAA registry, ADS-B flights, fuel prices, news, events, SEC filings …) with its source, licence, update cadence, last update, the date the data is as of and whether it is on time. Use it to say how current an answer is.
+
+Plan requirement: free
+
+- q (string, optional) Filter datasets by name or category, e.g. "registry", "fuel", "flights".
+
+Example arguments
+
+```json
+{
+  "q": "registry"
+}
+```
+
+[Connection guide](https://www.pjlist.com/mcp)
+
+## list_model_charter_operators
+
+Charter operators flying a model
+
+Part 135 charter operators that have a given jet model on their FAA operating certificate, with how many of that model each lists and its total jet count. Use for "which charter operators fly Challenger 350s" or "who offers G650 charter".
+
+Plan requirement: free
+
+- model (string, required) Jet model: catalog id (gulfstream-g650) or name (G650, Challenger 350, Citation CJ3).
+
+- state (string, optional) Operator state, two letters.
+
+- limit (integer, optional) How many rows, 1-100 (default 25).
+
+Example arguments
+
+```json
+{
+  "model": "Challenger 350",
+  "limit": 5
+}
+```
+
+[Connection guide](https://www.pjlist.com/mcp)
+
+## list_events
+
+Upcoming events
+
+kind=industry (default): business-aviation trade shows and conferences (NBAA-BACE, EBACE …). kind=big: big events that pull private-jet traffic (Super Bowl, F1, Davos …) with the airports involved, official special procedures and published special-event fees.
+
+Plan requirement: free
+
+- kind (string, optional) Which events.
+
+- from (string, optional) Only events ending on/after this date (YYYY-MM-DD, default today).
+
+- country (string, optional) ISO 3166-1 alpha-2 country.
+
+- airport (string, optional) kind=big: ICAO code of an affected airport.
+
+- limit (integer, optional) Page size, 1-500 (default 50).
+
+- cursor (string, optional) Opaque cursor from the previous page's next_cursor.
+
+Example arguments
+
+```json
+{
+  "limit": "5"
+}
+```
+
+[Connection guide](https://www.pjlist.com/mcp)
+
+## get_event
+
+Event details and private-jet fly-in tracker
+
+One event by slug (from search or list_events): a big event that draws private-jet traffic (Super Bowl, Masters, F1 grands prix, Art Basel, Davos, Cannes …) with the airports used, FAA/official special procedures (reservations, PPR, TFRs) and published special-event fees; or a business-aviation trade show (NBAA-BACE, EBACE …). Includes the live fly-in tracker: business-jet arrivals and departures per day at the event airports from ADS-B, the busiest day, top jet types and origin airports, against a normal-days baseline.
+
+Plan requirement: free
+
+- slug (string, required) Event slug, e.g. super-bowl, art-basel-miami-beach, nbaa-bace-2026. A name also works ("Super Bowl").
+
+- edition (string, optional) Start date (YYYY-MM-DD) of a past edition for the fly-in tracker; default the current/latest one.
+
+Example arguments
+
+```json
+{
+  "slug": "art-basel-miami-beach"
+}
+```
+
+[Connection guide](https://www.pjlist.com/mcp)
+
+## list_news
+
+Latest business-aviation news
+
+Latest private / business-aviation headlines (NBAA, GAMA, FAA, EASA, manufacturers, FLYING, Robb Report, CNBC and more, refreshed hourly), newest first, each with publisher, date, excerpt and the link to the original article. Filter by manufacturer (e.g. "latest news about Gulfstream"), by jet model id, or by free text.
+
+Plan requirement: free
+
+- manufacturer (string, optional) Manufacturer: gulfstream, bombardier, textron, cessna, dassault, embraer, pilatus, honda, cirrus, airbus, boeing, or any manufacturer id.
+
+- model (string, optional) Jet model id, e.g. gulfstream-g700 (from search).
+
+- q (string, optional) Words in the title, excerpt or publisher, e.g. "NetJets", "SAF", "FAA".
+
+- since (string, optional) Only items published on/after this date (YYYY-MM-DD).
+
+- limit (integer, optional) How many items, 1-50 (default 15).
+
+Example arguments
+
+```json
+{
+  "manufacturer": "gulfstream",
+  "limit": 5
+}
+```
+
+[Connection guide](https://www.pjlist.com/mcp)
+
+## list_daily_briefs
+
+Daily Brief archive
+
+Sent issues of PJ List's newsletter, the Daily Brief (weekday private-aviation briefing) and its weekly and monthly editions, newest first: subject, preview line, send date and the web copy's url.
+
+Plan requirement: free
+
+- cadence (string, optional) Which edition (default all).
+
+- limit (integer, optional) How many issues, 1-50 (default 10).
+
+Example arguments
+
+```json
+{
+  "limit": 5
+}
+```
+
+[Connection guide](https://www.pjlist.com/mcp)
+
+## get_my_account
+
+My PJ List plan
+
+The signed-in user's PJ List plan: whether Premium is active, plan name, status and renewal date, with links to upgrade or manage it. No personal data.
+
+Plan requirement: free
+
+Example arguments
+
+```json
+{}
+```
+
+[Connection guide](https://www.pjlist.com/mcp)

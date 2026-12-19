@@ -1,0 +1,10 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.Ryz-Labs/pjlist-mcp",
+  "title": "PJ List",
+  "description": "Private jet data for AI agents. Look up aircraft, owners, airports, FBOs, fuel and market trends.",
+  "repository": {"url":"https://github.com/Ryz-Labs/pjlist-mcp","source":"github"},
+  "websiteUrl": "https://www.pjlist.com/mcp",
+  "version": "1.0.0",
+  "remotes": [{"type":"streamable-http","url":"https://www.pjlist.com/api/mcp"}]
+}

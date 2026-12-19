@@ -1,0 +1,18 @@
+name: Public catalog checks
+on:
+  push:
+  schedule:
+    - cron: '11 9 * * *'
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v5
+      - run: |
+          python3 generate.py
+          git diff --exit-code
+          python3 evaluate.py cases.json
+          curl -fsS --retry 2 https://www.pjlist.com/api/mcp/tools.json | jq -S '.tools|sort_by(.name)' > /tmp/live
+          jq -S '.tools|sort_by(.name)' tools.json | diff - /tmp/live

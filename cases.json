@@ -1,0 +1,839 @@
+[
+  {
+    "id": 1,
+    "prompt": "Search PJ List using {\"q\": \"gulfstream g700\"}",
+    "tool": "search",
+    "arguments": {
+      "q": "gulfstream g700"
+    }
+  },
+  {
+    "id": 2,
+    "prompt": "Find Gulfstream G700 across PJ List",
+    "tool": "search",
+    "arguments": {
+      "q": "gulfstream g700"
+    }
+  },
+  {
+    "id": 3,
+    "prompt": "List business-jet models using {\"manufacturer\": \"gulfstream\", \"limit\": \"5\"}",
+    "tool": "list_models",
+    "arguments": {
+      "manufacturer": "gulfstream",
+      "limit": "5"
+    }
+  },
+  {
+    "id": 4,
+    "prompt": "Which five jets does Gulfstream make?",
+    "tool": "list_models",
+    "arguments": {
+      "manufacturer": "gulfstream",
+      "limit": "5"
+    }
+  },
+  {
+    "id": 5,
+    "prompt": "Get one model using {\"id\": \"gulfstream-g700\"}",
+    "tool": "get_model",
+    "arguments": {
+      "id": "gulfstream-g700"
+    }
+  },
+  {
+    "id": 6,
+    "prompt": "Show tech specs for the Gulfstream G700",
+    "tool": "get_model",
+    "arguments": {
+      "id": "gulfstream-g700"
+    }
+  },
+  {
+    "id": 7,
+    "prompt": "Compare jets side by side using {\"models\": \"G650, Global 7500\"}",
+    "tool": "compare_jets",
+    "arguments": {
+      "models": "G650, Global 7500"
+    }
+  },
+  {
+    "id": 8,
+    "prompt": "Compare the G650 with the Global 7500",
+    "tool": "compare_jets",
+    "arguments": {
+      "models": "G650, Global 7500"
+    }
+  },
+  {
+    "id": 9,
+    "prompt": "Mission Finder: which jets fly this trip using {\"from\": \"KTEB\", \"to\": \"EGLF\", \"pax\": 8}",
+    "tool": "find_jets_for_mission",
+    "arguments": {
+      "from": "KTEB",
+      "to": "EGLF",
+      "pax": 8
+    }
+  },
+  {
+    "id": 10,
+    "prompt": "Which jets can carry eight from Teterboro to Farnborough?",
+    "tool": "find_jets_for_mission",
+    "arguments": {
+      "from": "KTEB",
+      "to": "EGLF",
+      "pax": 8
+    }
+  },
+  {
+    "id": 11,
+    "prompt": "US fleet of one jet model using {\"model\": \"Citation XLS\"}",
+    "tool": "get_model_fleet_stats",
+    "arguments": {
+      "model": "Citation XLS"
+    }
+  },
+  {
+    "id": 12,
+    "prompt": "How large is the Citation XLS fleet?",
+    "tool": "get_model_fleet_stats",
+    "arguments": {
+      "model": "Citation XLS"
+    }
+  },
+  {
+    "id": 13,
+    "prompt": "Safety record of a jet model using {\"model\": \"Learjet 35\"}",
+    "tool": "get_model_safety",
+    "arguments": {
+      "model": "Learjet 35"
+    }
+  },
+  {
+    "id": 14,
+    "prompt": "Show historical safety data for the Learjet 35",
+    "tool": "get_model_safety",
+    "arguments": {
+      "model": "Learjet 35"
+    }
+  },
+  {
+    "id": 15,
+    "prompt": "US fleet of one manufacturer using {\"make\": \"gulfstream\"}",
+    "tool": "get_fleet",
+    "arguments": {
+      "make": "gulfstream"
+    }
+  },
+  {
+    "id": 16,
+    "prompt": "Break down the Gulfstream fleet",
+    "tool": "get_fleet",
+    "arguments": {
+      "make": "gulfstream"
+    }
+  },
+  {
+    "id": 17,
+    "prompt": "Tail number lookup using {\"tail\": \"N604WB\"}",
+    "tool": "get_tail",
+    "arguments": {
+      "tail": "N604WB"
+    }
+  },
+  {
+    "id": 18,
+    "prompt": "Look up registration N604WB",
+    "tool": "get_tail",
+    "arguments": {
+      "tail": "N604WB"
+    }
+  },
+  {
+    "id": 19,
+    "prompt": "Search the US business jet registry using {\"model\": \"G650\", \"state\": \"TX\", \"limit\": 5}",
+    "tool": "search_tails",
+    "arguments": {
+      "model": "G650",
+      "state": "TX",
+      "limit": 5
+    }
+  },
+  {
+    "id": 20,
+    "prompt": "Find up to five G650s registered in Texas",
+    "tool": "search_tails",
+    "arguments": {
+      "model": "G650",
+      "state": "TX",
+      "limit": 5
+    }
+  },
+  {
+    "id": 21,
+    "prompt": "Largest business jet owners using {\"kind\": \"operator\", \"limit\": 5}",
+    "tool": "list_owners",
+    "arguments": {
+      "kind": "operator",
+      "limit": 5
+    }
+  },
+  {
+    "id": 22,
+    "prompt": "List five operators in the ownership directory",
+    "tool": "list_owners",
+    "arguments": {
+      "kind": "operator",
+      "limit": 5
+    }
+  },
+  {
+    "id": 23,
+    "prompt": "Owner fleet profile using {\"owner\": \"Wheels Up\", \"model\": \"Challenger 350\"}",
+    "tool": "get_owner",
+    "arguments": {
+      "owner": "Wheels Up",
+      "model": "Challenger 350"
+    }
+  },
+  {
+    "id": 24,
+    "prompt": "Which Challenger 350s are under Wheels Up?",
+    "tool": "get_owner",
+    "arguments": {
+      "owner": "Wheels Up",
+      "model": "Challenger 350"
+    }
+  },
+  {
+    "id": 25,
+    "prompt": "Fleet growth leaders using {\"months\": 12, \"limit\": 5}",
+    "tool": "list_fleet_movers",
+    "arguments": {
+      "months": 12,
+      "limit": 5
+    }
+  },
+  {
+    "id": 26,
+    "prompt": "Which five fleets changed most over twelve months?",
+    "tool": "list_fleet_movers",
+    "arguments": {
+      "months": 12,
+      "limit": 5
+    }
+  },
+  {
+    "id": 27,
+    "prompt": "New US registrations using {\"kind\": \"new_delivery\", \"days\": 30, \"limit\": 5}",
+    "tool": "list_new_registrations",
+    "arguments": {
+      "kind": "new_delivery",
+      "days": 30,
+      "limit": 5
+    }
+  },
+  {
+    "id": 28,
+    "prompt": "Show five deliveries registered in the past month",
+    "tool": "list_new_registrations",
+    "arguments": {
+      "kind": "new_delivery",
+      "days": 30,
+      "limit": 5
+    }
+  },
+  {
+    "id": 29,
+    "prompt": "Exports and deregistrations using {\"months\": 12, \"limit\": 5}",
+    "tool": "list_deregistrations",
+    "arguments": {
+      "months": 12,
+      "limit": 5
+    }
+  },
+  {
+    "id": 30,
+    "prompt": "List five deregistrations from the past year",
+    "tool": "list_deregistrations",
+    "arguments": {
+      "months": 12,
+      "limit": 5
+    }
+  },
+  {
+    "id": 31,
+    "prompt": "Non-US business jet registers using {\"country\": \"CA\", \"model\": \"Challenger 350\", \"limit\": 5}",
+    "tool": "list_intl_tails",
+    "arguments": {
+      "country": "CA",
+      "model": "Challenger 350",
+      "limit": 5
+    }
+  },
+  {
+    "id": 32,
+    "prompt": "Find five Canadian Challenger 350 registrations",
+    "tool": "list_intl_tails",
+    "arguments": {
+      "country": "CA",
+      "model": "Challenger 350",
+      "limit": 5
+    }
+  },
+  {
+    "id": 33,
+    "prompt": "Get an airport with FBOs and landing fees using {\"icao\": \"KTEB\"}",
+    "tool": "get_airport",
+    "arguments": {
+      "icao": "KTEB"
+    }
+  },
+  {
+    "id": 34,
+    "prompt": "Give me a profile of Teterboro airport",
+    "tool": "get_airport",
+    "arguments": {
+      "icao": "KTEB"
+    }
+  },
+  {
+    "id": 35,
+    "prompt": "List FBOs using {\"airport\": \"KVNY\"}",
+    "tool": "list_fbos",
+    "arguments": {
+      "airport": "KVNY"
+    }
+  },
+  {
+    "id": 36,
+    "prompt": "What FBOs serve Van Nuys?",
+    "tool": "list_fbos",
+    "arguments": {
+      "airport": "KVNY"
+    }
+  },
+  {
+    "id": 37,
+    "prompt": "Search airports using {\"q\": \"van nuys\"}",
+    "tool": "search_airports",
+    "arguments": {
+      "q": "van nuys"
+    }
+  },
+  {
+    "id": 38,
+    "prompt": "Find airports by the words Van Nuys",
+    "tool": "search_airports",
+    "arguments": {
+      "q": "van nuys"
+    }
+  },
+  {
+    "id": 39,
+    "prompt": "Business-jet activity at an airport using {\"icao\": \"KTEB\", \"days\": 30}",
+    "tool": "get_airport_activity",
+    "arguments": {
+      "icao": "KTEB",
+      "days": 30
+    }
+  },
+  {
+    "id": 40,
+    "prompt": "Summarize the last 30 days of activity at KTEB",
+    "tool": "get_airport_activity",
+    "arguments": {
+      "icao": "KTEB",
+      "days": 30
+    }
+  },
+  {
+    "id": 41,
+    "prompt": "Busiest business-jet airports using {\"period\": \"week\", \"limit\": 10}",
+    "tool": "busiest_airports",
+    "arguments": {
+      "period": "week",
+      "limit": 10
+    }
+  },
+  {
+    "id": 42,
+    "prompt": "What are the ten busiest airports this week?",
+    "tool": "busiest_airports",
+    "arguments": {
+      "period": "week",
+      "limit": 10
+    }
+  },
+  {
+    "id": 43,
+    "prompt": "Landing fee estimate for a jet using {\"model\": \"bombardier-challenger-350\", \"airport\": \"KTEB\"}",
+    "tool": "estimate_landing_fees",
+    "arguments": {
+      "model": "bombardier-challenger-350",
+      "airport": "KTEB"
+    }
+  },
+  {
+    "id": 44,
+    "prompt": "Estimate a Challenger 350 landing fee at Teterboro",
+    "tool": "estimate_landing_fees",
+    "arguments": {
+      "model": "bombardier-challenger-350",
+      "airport": "KTEB"
+    }
+  },
+  {
+    "id": 45,
+    "prompt": "Customs at an airport using {\"icao\": \"KAPF\"}",
+    "tool": "get_airport_customs",
+    "arguments": {
+      "icao": "KAPF"
+    }
+  },
+  {
+    "id": 46,
+    "prompt": "What customs information is available for Naples KAPF?",
+    "tool": "get_airport_customs",
+    "arguments": {
+      "icao": "KAPF"
+    }
+  },
+  {
+    "id": 47,
+    "prompt": "Airport facilities and based aircraft using {\"icao\": \"KTEB\"}",
+    "tool": "get_airport_facilities",
+    "arguments": {
+      "icao": "KTEB"
+    }
+  },
+  {
+    "id": 48,
+    "prompt": "List the facilities at KTEB",
+    "tool": "get_airport_facilities",
+    "arguments": {
+      "icao": "KTEB"
+    }
+  },
+  {
+    "id": 49,
+    "prompt": "Weather, delays and TFRs at an airport using {\"icao\": \"KTEB\"}",
+    "tool": "get_airport_conditions",
+    "arguments": {
+      "icao": "KTEB"
+    }
+  },
+  {
+    "id": 50,
+    "prompt": "Show reported conditions at Teterboro",
+    "tool": "get_airport_conditions",
+    "arguments": {
+      "icao": "KTEB"
+    }
+  },
+  {
+    "id": 51,
+    "prompt": "Jet fuel prices using {\"kind\": \"series\"}",
+    "tool": "list_fuel_prices",
+    "arguments": {
+      "kind": "series"
+    }
+  },
+  {
+    "id": 52,
+    "prompt": "Show the fuel benchmark series",
+    "tool": "list_fuel_prices",
+    "arguments": {
+      "kind": "series"
+    }
+  },
+  {
+    "id": 53,
+    "prompt": "Jet fuel price at an airport using {\"icao\": \"KMVY\"}",
+    "tool": "get_airport_fuel",
+    "arguments": {
+      "icao": "KMVY"
+    }
+  },
+  {
+    "id": 54,
+    "prompt": "What posted fuel prices are available at KMVY?",
+    "tool": "get_airport_fuel",
+    "arguments": {
+      "icao": "KMVY"
+    }
+  },
+  {
+    "id": 55,
+    "prompt": "Cheapest posted jet fuel using {\"state\": \"CA\", \"limit\": 10}",
+    "tool": "find_cheapest_fuel",
+    "arguments": {
+      "state": "CA",
+      "limit": 10
+    }
+  },
+  {
+    "id": 56,
+    "prompt": "Find the ten cheapest reported fuel offers in California",
+    "tool": "find_cheapest_fuel",
+    "arguments": {
+      "state": "CA",
+      "limit": 10
+    }
+  },
+  {
+    "id": 57,
+    "prompt": "Posted fuel price history using {\"icao\": \"KMVY\", \"days\": 365}",
+    "tool": "get_airport_fuel_history",
+    "arguments": {
+      "icao": "KMVY",
+      "days": 365
+    }
+  },
+  {
+    "id": 58,
+    "prompt": "Show a year of fuel history at KMVY",
+    "tool": "get_airport_fuel_history",
+    "arguments": {
+      "icao": "KMVY",
+      "days": 365
+    }
+  },
+  {
+    "id": 59,
+    "prompt": "Business jets airborne now using {}",
+    "tool": "get_live_airborne",
+    "arguments": {}
+  },
+  {
+    "id": 60,
+    "prompt": "How many business jets are airborne now?",
+    "tool": "get_live_airborne",
+    "arguments": {}
+  },
+  {
+    "id": 61,
+    "prompt": "Live departures and arrivals board using {\"icao\": \"KVNY\"}",
+    "tool": "get_airport_board",
+    "arguments": {
+      "icao": "KVNY"
+    }
+  },
+  {
+    "id": 62,
+    "prompt": "Show the Van Nuys flight board",
+    "tool": "get_airport_board",
+    "arguments": {
+      "icao": "KVNY"
+    }
+  },
+  {
+    "id": 63,
+    "prompt": "Airborne history for a jet model or maker using {\"model\": \"gulfstream-g700\", \"range\": \"7d\"}",
+    "tool": "get_airborne_history",
+    "arguments": {
+      "model": "gulfstream-g700",
+      "range": "7d"
+    }
+  },
+  {
+    "id": 64,
+    "prompt": "Show seven days of G700 airborne history",
+    "tool": "get_airborne_history",
+    "arguments": {
+      "model": "gulfstream-g700",
+      "range": "7d"
+    }
+  },
+  {
+    "id": 65,
+    "prompt": "List PJ List market indices using {}",
+    "tool": "list_indices",
+    "arguments": {}
+  },
+  {
+    "id": 66,
+    "prompt": "What indices does PJ List track?",
+    "tool": "list_indices",
+    "arguments": {}
+  },
+  {
+    "id": 67,
+    "prompt": "Get one index with its history using {\"slug\": \"bizav-activity\"}",
+    "tool": "get_index",
+    "arguments": {
+      "slug": "bizav-activity"
+    }
+  },
+  {
+    "id": 68,
+    "prompt": "Pull the business aviation activity index",
+    "tool": "get_index",
+    "arguments": {
+      "slug": "bizav-activity"
+    }
+  },
+  {
+    "id": 69,
+    "prompt": "Pre-owned jet market using {\"category\": \"Light\"}",
+    "tool": "get_preowned_market",
+    "arguments": {
+      "category": "Light"
+    }
+  },
+  {
+    "id": 70,
+    "prompt": "Show the used light jet market",
+    "tool": "get_preowned_market",
+    "arguments": {
+      "category": "Light"
+    }
+  },
+  {
+    "id": 71,
+    "prompt": "Pre-owned market heat map using {\"months\": 12}",
+    "tool": "get_preowned_heatmap",
+    "arguments": {
+      "months": 12
+    }
+  },
+  {
+    "id": 72,
+    "prompt": "Show a one-year preowned heatmap",
+    "tool": "get_preowned_heatmap",
+    "arguments": {
+      "months": 12
+    }
+  },
+  {
+    "id": 73,
+    "prompt": "Pro market report for a model using {\"model\": \"G550\"}",
+    "tool": "get_market_report",
+    "arguments": {
+      "model": "G550"
+    }
+  },
+  {
+    "id": 74,
+    "prompt": "What does the G550 market look like?",
+    "tool": "get_market_report",
+    "arguments": {
+      "model": "G550"
+    }
+  },
+  {
+    "id": 75,
+    "prompt": "Pro market comparison of models using {\"models\": \"Challenger 350, Praetor 600, G280\"}",
+    "tool": "compare_market",
+    "arguments": {
+      "models": "Challenger 350, Praetor 600, G280"
+    }
+  },
+  {
+    "id": 76,
+    "prompt": "Compare Challenger 350, Praetor 600 and G280 markets",
+    "tool": "compare_market",
+    "arguments": {
+      "models": "Challenger 350, Praetor 600, G280"
+    }
+  },
+  {
+    "id": 77,
+    "prompt": "New jet deliveries by maker and model using {\"oem\": \"gulfstream\"}",
+    "tool": "list_oem_deliveries",
+    "arguments": {
+      "oem": "gulfstream"
+    }
+  },
+  {
+    "id": 78,
+    "prompt": "List Gulfstream deliveries",
+    "tool": "list_oem_deliveries",
+    "arguments": {
+      "oem": "gulfstream"
+    }
+  },
+  {
+    "id": 79,
+    "prompt": "Open empty legs using {\"from\": \"Miami\", \"sort\": \"price\"}",
+    "tool": "list_empty_legs",
+    "arguments": {
+      "from": "Miami",
+      "sort": "price"
+    }
+  },
+  {
+    "id": 80,
+    "prompt": "Find Miami empty legs by price",
+    "tool": "list_empty_legs",
+    "arguments": {
+      "from": "Miami",
+      "sort": "price"
+    }
+  },
+  {
+    "id": 81,
+    "prompt": "Empty-leg history for a route or city using {\"from\": \"KOPF,KFLL,KMIA\", \"days\": 90}",
+    "tool": "get_empty_leg_route_stats",
+    "arguments": {
+      "from": "KOPF,KFLL,KMIA",
+      "days": 90
+    }
+  },
+  {
+    "id": 82,
+    "prompt": "Summarize 90 days of empty legs from KOPF, KFLL and KMIA",
+    "tool": "get_empty_leg_route_stats",
+    "arguments": {
+      "from": "KOPF,KFLL,KMIA",
+      "days": 90
+    }
+  },
+  {
+    "id": 83,
+    "prompt": "Jet card and membership programs using {\"category\": \"Super-Midsize\", \"sort\": \"rate\"}",
+    "tool": "list_jet_cards",
+    "arguments": {
+      "category": "Super-Midsize",
+      "sort": "rate"
+    }
+  },
+  {
+    "id": 84,
+    "prompt": "Rank super midsize jet cards by rate",
+    "tool": "list_jet_cards",
+    "arguments": {
+      "category": "Super-Midsize",
+      "sort": "rate"
+    }
+  },
+  {
+    "id": 85,
+    "prompt": "PJ List research reports using {\"limit\": 3}",
+    "tool": "list_research_reports",
+    "arguments": {
+      "limit": 3
+    }
+  },
+  {
+    "id": 86,
+    "prompt": "Find the three most recent research reports",
+    "tool": "list_research_reports",
+    "arguments": {
+      "limit": 3
+    }
+  },
+  {
+    "id": 87,
+    "prompt": "One research report using {\"slug\": \"latest\"}",
+    "tool": "get_research_report",
+    "arguments": {
+      "slug": "latest"
+    }
+  },
+  {
+    "id": 88,
+    "prompt": "Read the latest research report",
+    "tool": "get_research_report",
+    "arguments": {
+      "slug": "latest"
+    }
+  },
+  {
+    "id": 89,
+    "prompt": "This week in private jets using {\"board\": \"airports\"}",
+    "tool": "get_weekly_rankings",
+    "arguments": {
+      "board": "airports"
+    }
+  },
+  {
+    "id": 90,
+    "prompt": "Give me this week’s airport rankings",
+    "tool": "get_weekly_rankings",
+    "arguments": {
+      "board": "airports"
+    }
+  },
+  {
+    "id": 91,
+    "prompt": "Private jets: year in review using {\"year\": 2026}",
+    "tool": "get_year_in_review",
+    "arguments": {
+      "year": 2026
+    }
+  },
+  {
+    "id": 92,
+    "prompt": "Public business-aviation company financials using {\"company\": \"GD\", \"quarters\": 4}",
+    "tool": "get_sec_financials",
+    "arguments": {
+      "company": "GD",
+      "quarters": 4
+    }
+  },
+  {
+    "id": 93,
+    "prompt": "US FBO market: chains, ownership and deals using {\"limit\": 5}",
+    "tool": "get_fbo_market",
+    "arguments": {
+      "limit": 5
+    }
+  },
+  {
+    "id": 94,
+    "prompt": "Data freshness using {\"q\": \"registry\"}",
+    "tool": "get_data_freshness",
+    "arguments": {
+      "q": "registry"
+    }
+  },
+  {
+    "id": 95,
+    "prompt": "Charter operators flying a model using {\"model\": \"Challenger 350\", \"limit\": 5}",
+    "tool": "list_model_charter_operators",
+    "arguments": {
+      "model": "Challenger 350",
+      "limit": 5
+    }
+  },
+  {
+    "id": 96,
+    "prompt": "Upcoming events using {\"limit\": \"5\"}",
+    "tool": "list_events",
+    "arguments": {
+      "limit": "5"
+    }
+  },
+  {
+    "id": 97,
+    "prompt": "Event details and private-jet fly-in tracker using {\"slug\": \"art-basel-miami-beach\"}",
+    "tool": "get_event",
+    "arguments": {
+      "slug": "art-basel-miami-beach"
+    }
+  },
+  {
+    "id": 98,
+    "prompt": "Latest business-aviation news using {\"manufacturer\": \"gulfstream\", \"limit\": 5}",
+    "tool": "list_news",
+    "arguments": {
+      "manufacturer": "gulfstream",
+      "limit": 5
+    }
+  },
+  {
+    "id": 99,
+    "prompt": "Daily Brief archive using {\"limit\": 5}",
+    "tool": "list_daily_briefs",
+    "arguments": {
+      "limit": 5
+    }
+  },
+  {
+    "id": 100,
+    "prompt": "My PJ List plan using {}",
+    "tool": "get_my_account",
+    "arguments": {}
+  }
+]
