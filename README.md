@@ -42,3 +42,17 @@ console.log(await get(process.env.PJLIST_API_KEY!, ['airports','KTEB']))
 The portable plugin includes a read-only remote server configuration and research skill. Sign in using OAuth in a compatible client. Test client request construction offline with `python3 -B -m unittest test_clients` and `node --experimental-strip-types test_clients.mjs` on Node 22.20+. CI also compares the tool catalog with production daily.
 
 [Worked example · build a sourced weekly aviation briefing](examples/weekly-brief.md)
+
+## Calling MCP from a service
+
+Use the Enterprise bearer key only in a trusted server environment. Each example initializes a stateless PJ List session and makes one tool call. For OAuth sign-in use the hosted client setup above.
+
+```python
+from pjlist import call_tool
+print(call_tool("get_airport_fuel", {"icao": "KMVY"}))
+```
+
+```ts
+import {callTool} from './pjlist.ts'
+console.log(await callTool(process.env.PJLIST_API_KEY!, 'get_airport_fuel', {icao:'KMVY'}))
+```
